@@ -1,4 +1,4 @@
-COMMAND: git clone --branch feature/multiply-divide --single-branch https://github.com/tsegmid12/F.CSA313-lab15.git <temporary-directory>
+COMMAND: git clone --branch feature/multiply-divide --single-branch https://github.com/tsegmid12/F.CSA313-lab15.git C:\Users\tsegm\AppData\Local\Temp\lab15-clean-clone-626d32b086dd4f55824b4eb0b186fe87
 COMMAND: mvn -B verify
 ENV: Java 17.0.21.1; Apache Maven 3.10.3; Windows 11; fresh Git clone
 Cloning into 'C:\Users\tsegm\AppData\Local\Temp\lab15-clean-clone-626d32b086dd4f55824b4eb0b186fe87'...
