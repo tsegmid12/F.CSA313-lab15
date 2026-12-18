@@ -1,0 +1,10 @@
+COMMAND: git push
+Purpose: verify the main branch protection rejects a direct update
+remote: error: GH006: Protected branch update failed for refs/heads/main.        
+remote: 
+remote: - Changes must be made through a pull request.        
+remote: 
+remote: - Required status check "build" is expected.        
+To https://github.com/tsegmid12/F.CSA313-lab15.git
+ ! [remote rejected] main -> main (protected branch hook declined)
+error: failed to push some refs to 'https://github.com/tsegmid12/F.CSA313-lab15.git'
