@@ -53,6 +53,12 @@ class CalculatorTest {
     }
 
     @Test
+    @DisplayName("multiply: бүхэл тооны захын утга")
+    void multiplyIntBoundary() {
+        assertEquals(Integer.MIN_VALUE, calc.multiply(Integer.MIN_VALUE, 1));
+    }
+
+    @Test
     @DisplayName("divide: бүхэл үр дүн")
     void divideBasic() {
         assertEquals(5, calc.divide(10, 2));
@@ -62,6 +68,12 @@ class CalculatorTest {
     @DisplayName("divide: бутархай үр дүнг тэг рүү тайрах")
     void divideTruncatesTowardZero() {
         assertEquals(-3, calc.divide(-7, 2));
+    }
+
+    @Test
+    @DisplayName("divide: сөрөг хуваагчтай үр дүнг тэг рүү тайрах")
+    void divideTruncatesTowardZeroWithNegativeDivisor() {
+        assertEquals(-3, calc.divide(7, -2));
     }
 
     @Test
