@@ -18,15 +18,18 @@ public final class Calculator {
         return a - b;
     }
 
-    /** Хоёр тооны үржвэр. */
+    /** Үржвэр; int-д багтахгүй бол ArithmeticException шиднэ. */
     public int multiply(int a, int b) {
-        return a * b;
+        return Math.multiplyExact(a, b);
     }
 
-    /** Хоёр бүхэл тооны хуваалт; үр дүнг тэг рүү тайрна. */
+    /** Хуваалт; үр дүнг тэг рүү тайрч, zero ба overflow үед алдаа шиднэ. */
     public int divide(int a, int b) {
         if (b == 0) {
             throw new IllegalArgumentException("0-д хуваах боломжгүй");
+        }
+        if (a == Integer.MIN_VALUE && b == -1) {
+            throw new ArithmeticException("integer overflow");
         }
         return a / b;
     }
