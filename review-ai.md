@@ -49,14 +49,14 @@ The coding assistant added the two optional boundary tests to the working tree a
 - Review date: 2026-12-18 09:55 UTC
 - Review target: PR #4 head `bdb4189b36c7ab7d30c825410ea377fe24a2828f`
 - Scope: integer multiplication and division overflow handling
-- Review status at capture: analysis only; inline comments have not yet been posted.
+- Review status: two inline comments were posted on PR #4 at 2026-12-18 12:54:44 UTC after more than one hour from the review interval start; both were accepted and fixed.
 
 ## AI findings and author decisions
 
 | # | Location | AI finding | Decision | Action |
 |---|---|---|---|---|
-| 1 | `Calculator.java`, `divide` Javadoc and overflow guard | The Javadoc says an error is thrown for zero and overflow, but does not name the exception types. Callers need to know that zero produces `IllegalArgumentException` while an unrepresentable quotient produces `ArithmeticException`. | Accept | Add explicit `@throws` documentation for both cases. |
-| 2 | `Calculator.java`, `divide` overflow exception | The new message `integer overflow` is English while the existing divide-by-zero message is Mongolian. Keeping user-facing errors consistent helps users understand failures. | Accept | Translate the message to Mongolian and assert the documented message in the overflow test. |
+| 1 | `Calculator.java`, `divide` Javadoc and overflow guard | The Javadoc says an error is thrown for zero and overflow, but does not name the exception types. Callers need to know that zero produces `IllegalArgumentException` while an unrepresentable quotient produces `ArithmeticException`. | Accept | Added explicit `@throws` documentation for both cases in commit `8bbc603`. |
+| 2 | `Calculator.java`, `divide` overflow exception | The new message `integer overflow` is English while the existing divide-by-zero message is Mongolian. Keeping user-facing errors consistent helps users understand failures. | Accept | Translated the message and asserted it in the overflow test in commits `8bbc603` and `bc1cb16`. |
 | 3 | `Calculator.java`, divide-by-zero guard | Consider using `ArithmeticException` for division by zero to match the new overflow exception. | Reject | The existing method contract and regression test deliberately use `IllegalArgumentException` for a zero divisor. Changing that behavior is outside this overflow fix and would break the existing test/API behavior. |
 
 ## Review disposition
