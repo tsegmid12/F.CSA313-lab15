@@ -70,7 +70,7 @@ GitHub-ийн шалгалтаар PR #1-д submitted review 0, inline review th
 
 ## PR #2 — Checkstyle → JaCoCo → ногоон CI
 
-[PR #2](https://github.com/tsegmid12/F.CSA313-lab15/pull/2) нь `feature/percent` дээр нээлттэй, **одоогоор merge хийгдээгүй**. Гурван тусдаа кодын commit болон GitHub Actions run нь улаан → улаан → ногоон дарааллыг бодитоор харуулна.
+[PR #2](https://github.com/tsegmid12/F.CSA313-lab15/pull/2) нь `feature/percent` merged болсон. Гурван тусдаа кодын commit болон GitHub Actions run нь улаан → улаан → ногоон дарааллыг бодитоор харуулна.
 
 | Үе шат | Commit | GitHub Actions run | Бодит үр дүн | Гаралтын файл |
 |---|---|---|---|---|
@@ -78,7 +78,7 @@ GitHub-ийн шалгалтаар PR #1-д submitted review 0, inline review th
 | 2 — style зассан, тест нэмээгүй | [`98f1a6c`](https://github.com/tsegmid12/F.CSA313-lab15/commit/98f1a6cd42c2d2f48d65f3d37306fd4c5b3281fb) | [50259439293](https://github.com/tsegmid12/F.CSA313-lab15/actions/runs/50259439293) | Checkstyle ногоон; 12 тест ногоон; JaCoCo 0.70, шаардлага 0.80 тул build уналаа | [`results/pr2/02-jacoco-failure.txt`](results/pr2/02-jacoco-failure.txt) |
 | 3 — `percentOf` тестүүд нэмсэн | [`ac71c0f`](https://github.com/tsegmid12/F.CSA313-lab15/commit/ac71c0f2b3e18d53b7a4faa705c0396988c640cb) | [50259638444](https://github.com/tsegmid12/F.CSA313-lab15/actions/runs/50259638444) | 14 тест, 0 failure/error/skipped; Checkstyle ногоон; JaCoCo босго хангагдсан; build ногоон | [`results/pr2/03-final-success.txt`](results/pr2/03-final-success.txt) |
 
-Commit SHA, run холбоос, локал/remote логийн ялгааг [`results/pr2/commit-shas.md`](results/pr2/commit-shas.md)-д нэгтгэсэн. Локал үе шатны output тусдаа байна: [`01-checkstyle-local.txt`](results/pr2/01-checkstyle-local.txt), [`02-jacoco-local.txt`](results/pr2/02-jacoco-local.txt), [`03-final-success-local.txt`](results/pr2/03-final-success-local.txt). Нотолгоо ба README-г оруулсан `42245c4` commit-ийн Actions run [50260203644](https://github.com/tsegmid12/F.CSA313-lab15/actions/runs/50260203644) мөн амжилттай. Энэ нь гурван үе шатны кодын commit биш, баримт/нотолгооны commit юм. PR #2-д одоогоор хүний review/approval байхгүй тул merge хийгээгүй.
+Commit SHA, run холбоос, локал/remote логийн ялгааг [`results/pr2/commit-shas.md`](results/pr2/commit-shas.md)-д нэгтгэсэн. Локал үе шатны output тусдаа байна: [`01-checkstyle-local.txt`](results/pr2/01-checkstyle-local.txt), [`02-jacoco-local.txt`](results/pr2/02-jacoco-local.txt), [`03-final-success-local.txt`](results/pr2/03-final-success-local.txt). Нотолгоо ба README-г оруулсан `42245c4` commit-ийн Actions run [50260203644](https://github.com/tsegmid12/F.CSA313-lab15/actions/runs/50260203644) мөн амжилттай. Энэ нь гурван үе шатны кодын commit биш, баримт/нотолгооны commit юм. PR #2-ыг CI ногоон болсны дараа merge хийсэн; бодит хүний review/approval байгаагүй.
 
 ### Улаан CI-ийн бодит логийн мөрүүд
 
@@ -126,17 +126,17 @@ results/
 | Public repository, Teams Assignment-д хугацаанд нь Turn in | NOT VERIFIED | Repository: https://github.com/tsegmid12/F.CSA313-lab15; Teams Turn in-ийг зөвхөн оюутан баталгаажуулна |
 | `main` хамгаалалт + `results/direct-push-rejected.txt` | PASS | PR шаарддаг, `build` required; бодит rejected push нотолгоо файлд байна |
 | PR #1: What/Why/How, multiply/divide, `assertThrows`, ногоон CI, merged | PASS | PR body-д What/Why/How; 12 тест, `assertThrows`, ногоон CI; GitHub merged гэж бүртгэсэн. Merge нь protection-ийг түр салгасан шууд push-ийн дараа болсон |
-| Review: 2+ бодит inline finding, авторын reply/fix, шаардлагатай approval | FAIL | PR #1-д submitted review 0, inline thread 0. Дээрх findings хүснэгт бол санал болохоос GitHub review evidence биш |
-| PR #2: 3+ commit, Checkstyle улаан → JaCoCo улаан → ногоон, merge | FAIL | Гурван кодын үе шат болон лог бодит; PR #2 нээлттэй, merge хийгдээгүй |
+| Review: 2+ бодит inline finding, авторын reply/fix, шаардлагатай approval | FAIL | PR #1-д submitted review 0, inline thread 0; PR #2 мөн хүний review-гүй. Findings хүснэгт бодит GitHub review evidence биш |
+| PR #2: 3+ commit, Checkstyle улаан → JaCoCo улаан → ногоон, merge | PASS | Гурван үе шатны commit, бодит лог, ногоон CI, merged PR #2 байна; хүний review тусдаа шаардлага хэвээр |
 | README: findings хүснэгт, хоёр улаан CI логийн мөр, 6–8 өгүүлбэрийн дүгнэлт | PARTIAL | Хүснэгт, бодит логийн мөр нэмсэн; findings нь бодит inline review биш. Дүгнэлт 8 өгүүлбэр |
 | Эцсийн локал Maven verify | PASS | 14 тест, Checkstyle 0, JaCoCo босго хангагдсан; `results/final-verification.txt` |
 | PR #2 Stage 3 clean clone | PASS | Remote `feature/percent`, cloned HEAD `42245c4`; `results/pr2/clean-clone-verify.txt` |
 
 ## Оюутны хийх үлдсэн алхмууд
 
-1. PR #1 дээрх review evidence зааврын дагуу хүний 2+ inline comment оруулах боломжийг шалгах; merged PR хязгаарлавал багшаас шийдэл авах.
-2. PR #2-д шаардлагатай хүний review-г GitHub дээр бодитоор хийж, review/CI бэлэн болтол merge хийхгүй байх.
-3. Repository root URL-ийг Teams Assignment-д хугацаанд нь **Turn in** хийх.
+1. PR #1 болон PR #2 аль хэдийн merged болсон тул 2+ хүний inline finding, авторын хариу/засварын шаардлагыг багшаас хэрхэн нөхөхийг тодруулах.
+2. Teams Assignment-д хугацаандаа Turn in хийсэн эсэхээ баталгаажуулах; хугацаа хаагдсан бол нөхөн Turn in боломжгүй.
+
 
 ## Дүгнэлт
 
