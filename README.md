@@ -2,80 +2,125 @@
 
 - **Оюутан:** Э.Цэгмид
 - **Оюутны код:** B232270107
-- **Ашигласан орчин:** Java 17.0.21.1 (Microsoft), Apache Maven 3.10.3, Windows 11
+- **Repository:** https://github.com/tsegmid12/F.CSA313-lab15
+- **Үйлдлийн систем:** Windows 11
+- **Java:** Microsoft OpenJDK 17.0.21.1
+- **Maven:** Apache Maven 3.10.3
 - **Хувилбарын бодит гаралт:** [`results/versions.txt`](results/versions.txt)
 
-## Зорилго ба CI
+## Зорилго
 
-Энэ Maven төсөл нь `Calculator`-ийн арифметик үйлдлүүдийг тестэлж, `main` branch дээр PR болон гурван CI хаалгыг ашиглана:
+Энэ Maven төсөл нь `Calculator`-ийн арифметик ажиллагааг JUnit-ээр шалгаж, GitHub Pull Request болон CI-ийн гурван хаалгыг харуулна: Checkstyle, Surefire тест, JaCoCo line coverage (80%-ийн босго). Бүх үр дүн нь бодит локал эсвэл GitHub Actions ажиллагааны гаралт; улаан CI үр дүнг устгаагүй, ногоон мэт болгон засварлаагүй.
 
-1. Checkstyle: `checkstyle.xml` дүрмүүд, тестийн эх кодыг хамруулна.
-2. Surefire: JUnit 5 тестүүд.
-3. JaCoCo: шугамын хамралт дор хаяж 80%.
-
-GitHub Actions-ийн `ci` workflow `mvn -B verify` ажиллуулдаг. GitHub CI орчин нь Ubuntu дээр Temurin 17 ашигладаг; локал орчин Windows 11 тул Microsoft JDK 17 ашигласан. Локал Maven 3.10.3-ыг Apache-ийн албан ёсны архиваас татаж, SHA-512 шалгалтаар баталгаажуулсан.
-
-## Бүтцийн зураглал
+## Repository бүтэц
 
 | Зам | Агуулга |
 |---|---|
 | `src/main/java/mn/edu/must/sqat/Calculator.java` | Тооны машины ажиллагаа |
-| `src/test/java/mn/edu/must/sqat/CalculatorTest.java` | JUnit тестүүд |
-| `.github/workflows/ci.yml` | GitHub Actions build workflow |
+| `src/test/java/mn/edu/must/sqat/CalculatorTest.java` | JUnit 5 тестүүд |
+| `.github/workflows/ci.yml` | GitHub Actions `build` workflow |
 | `checkstyle.xml` | Checkstyle дүрмүүд |
-| `pom.xml` | Maven, JUnit, Checkstyle, Surefire, JaCoCo тохиргоо |
-| `review-checklist.md` | PR review-ийн зургаан чиглэл |
-| `results/` | Командын бодит гаралт |
+| `pom.xml` | Java 17, JUnit, Checkstyle, Surefire, JaCoCo тохиргоо |
+| `review-checklist.md` | PR review-ийн checklist |
+| `review-ai.md` | AI review prompt, бодит гаралт, provenance-ийн хязгаар |
+| `results/` | Хувилбар, локал build, PR болон Actions-ийн бодит нотолгоо |
 
-## Орон нутагт ажиллуулах
+## Орчны тохиргоо ба ажиллуулах
 
-JDK 17 болон Maven суулгасны дараа төслийн root-д:
+Локал хувилбарын бүрэн гаралт [`results/versions.txt`](results/versions.txt)-д бий. GitHub Actions нь `ubuntu-latest` дээр Temurin 17 ашиглаж, `mvn -B verify` ажиллуулдаг. Локал шалгалтыг Windows 11, Microsoft JDK 17.0.21.1, Apache Maven 3.10.3-аар хийсэн; Maven архивын SHA-512-г татсаны дараа шалгасан.
 
-```bash
+JDK 17 болон Maven суулгасны дараа repository root-д:
+
+```powershell
 java -version
 mvn -version
-mvn -B verify
+mvn -B clean verify
 ```
 
-Хамаарал ба build-ийн урьдчилсан нөхцөл: `pom.xml`. Windows-ийн энэ орчинд WSL distribution байгаагүй тул локал баталгаажуулалтыг Windows дээр хийв.
+GitHub Actions workflow-ийн бодит тохиргоо: [`.github/workflows/ci.yml`](.github/workflows/ci.yml). CI дараалал нь `validate` дээр Checkstyle, `test` дээр Surefire, `verify` дээр JaCoCo-г ажиллуулна. Coverage босго [`pom.xml`](pom.xml)-д 0.80 line coverage гэж тохируулсан.
 
-## Хэсэг 1 — main хамгаалалт
+## Branch strategy ба хамгаалалт
 
-`main` дээр PR шаардах хамгаалалт идэвхтэй. GitHub branch-protection тохиргоог API-аар уншиж баталгаажуулсан:
+Ажлуудыг `feature/multiply-divide` болон `feature/percent` branch-уудаар хийж, PR үүсгэсэн. Одоогоор `main` дээр PR шаардсан хамгаалалт, required `build` status check, strict up-to-date check, admin-д үйлчлэх хамгаалалт идэвхтэй; force-push болон branch устгал хаалттай. Одоогийн тохиргоо required approval-ийг 0 гэж харуулж байгаа нь ганцаарчилсан хувилбарын тохиргоо. Энэ тохиргоо нь дор хаяж нэг хүний approval шаарддаг өөр хувилбарын шалгуурыг хангахгүй.
 
-| Шаардлага | Тохиргоо |
+**Чухал түүхэн зөрүү:** эхний шууд push оролдлого хамгаалалтаар няцаагдсан нь [`results/direct-push-rejected.txt`](results/direct-push-rejected.txt)-д бий. Гэвч дараа нь хэрэглэгчийн хүсэлтээр хамгаалалтыг түр салгаж, `a3006d592fc08f004a8df9dc2b1e96d81b30c108` commit-ийг `main` руу шууд push хийсэн; GitHub үүний дараа PR #1-ийг merged гэж тэмдэглэсэн. Тухайн push-ийн Actions run [50258383835](https://github.com/tsegmid12/F.CSA313-lab15/actions/runs/50258383835) амжилттай байсан ч энэ нь шууд push-ийн rubric зөрчлийг арилгахгүй. Хамгаалалтыг буцаан идэвхжүүлсэн. Түүхийг өөрчлөх, force-push хийхгүй тул энэ зөрчлийг одоо буцааж нуух боломжгүй.
+
+## PR #1 — Multiply ба divide
+
+[PR #1](https://github.com/tsegmid12/F.CSA313-lab15/pull/1) нь `multiply`, `divide` ажиллагаа болон тестүүдийг нэмсэн. `divide` нь тэгт хуваахад `IllegalArgumentException` шидэж, бусад бүхэл тооны үр дүнг Java-гийн бүхэл хуваалтын дүрмээр буцаана.
+
+| Нотолгоо | Бодит үр дүн |
 |---|---|
-| PR шаардах | Идэвхтэй |
-| Шаардлагатай status check | `build` |
-| Шинэчилсэн main-тай нийцүүлэх | Идэвхтэй |
-| Required approvals | 0 (ганцаарчилсан хувилбар) |
-| Admin-д үйлчлэх | Идэвхтэй |
-| Force push / branch устгах | Хаалттай |
+| [`results/mvn-verify-start.txt`](results/mvn-verify-start.txt) | Starter baseline: 4 тест, 0 алдаа |
+| [`results/mvn-verify-pr1.txt`](results/mvn-verify-pr1.txt) | PR #1 үеийн локал build: 10 тест |
+| [`results/mvn-verify-pr1-final.txt`](results/mvn-verify-pr1-final.txt) | PR #1 final локал build: 12 тест, Checkstyle 0 зөрчил, JaCoCo босго хангагдсан |
+| [`results/clean-clone-verify.txt`](results/clean-clone-verify.txt) | Өмнөх PR #1 feature branch дээр хийсэн clean-clone шалгалт: 12 тест |
+| [`results/pr1/review-evidence.md`](results/pr1/review-evidence.md) | Хүний review-ийн бодит төлөв, оюутны хийх шаардлагатай алхам |
 
-Шууд push хийх туршилтыг [`results/direct-push-rejected.txt`](results/direct-push-rejected.txt)-д хадгалсан. GitHub `GH006` болон “Changes must be made through a pull request” гэж няцаасан.
+GitHub-ийн шалгалтаар PR #1-д submitted review 0, inline review thread 0 байсан. [`review-ai.md`](review-ai.md)-ийн AI хариулт нь оюутны хүний review-г орлохгүй. PR #1 шууд push-ийн дараа merged болсон тул шаардлагатай 2+ хүний inline review одоогоор нотлогдоогүй; GitHub merged PR дээр review эхлүүлэхийг зөвшөөрөх эсэх нь тодорхойгүй. Бодит student review байхгүйг [`results/pr1/review-evidence.md`](results/pr1/review-evidence.md)-д тэмдэглэж, код дээр тулгуурласан хоёр саналын comment болон GitHub-д илгээх алхмыг тусад нь өгсөн.
 
-## Хэсэг 2 — PR #1: multiply, divide
+## PR #2 — Checkstyle → JaCoCo → ногоон CI
 
-[PR #1](https://github.com/tsegmid12/F.CSA313-lab15/pull/1) нь `multiply` болон `divide`-ыг нэмсэн. `divide` нь тэгт хуваахад `IllegalArgumentException("0-д хуваах боломжгүй")` шидэж, бүхэл тооны хуваалтын үр дүнг Java-гийн тэг рүү тайрах дүрмээр буцаана.
+[PR #2](https://github.com/tsegmid12/F.CSA313-lab15/pull/2) нь `feature/percent` дээр нээлттэй, **одоогоор merge хийгдээгүй**. Гурван тусдаа кодын commit болон GitHub Actions run нь улаан → улаан → ногоон дарааллыг бодитоор харуулна.
 
-| Нотолгоо | Үр дүн |
-|---|---|
-| `results/mvn-verify-start.txt` | Starter baseline: 4 тест, 0 алдаа, 0 Checkstyle зөрчил, JaCoCo босго хангагдсан |
-| `results/mvn-verify-pr1.txt` | PR #1-ийн эхний хувилбар: 10 тест, 0 алдаа |
-| `results/mvn-verify-pr1-final.txt` | Хилийн нэмэлт кейстэй хувилбар: 12 тест, 0 алдаа, 0 Checkstyle зөрчил, JaCoCo босго хангагдсан |
-| `results/clean-clone-verify.txt` | Remote feature branch-ийг шинэ түр хавтсанд clone хийж шалгасан: 12 тест ногоон |
-| GitHub Actions | PR #1-ийн код болон баримтын commit-уудын `build` check амжилттай; branch protection өөрчлөлт бүрд `build` check шаардана |
+| Үе шат | Commit | GitHub Actions run | Бодит үр дүн | Гаралтын файл |
+|---|---|---|---|---|
+| 1 — зориудын Checkstyle зөрчил | [`78a154a`](https://github.com/tsegmid12/F.CSA313-lab15/commit/78a154aa7c953f92798f6904614ad18ade8ebea2) | [50259266151](https://github.com/tsegmid12/F.CSA313-lab15/actions/runs/50259266151) | 6 Checkstyle зөрчил; build уналаа | [`results/pr2/01-checkstyle-failure.txt`](results/pr2/01-checkstyle-failure.txt) |
+| 2 — style зассан, тест нэмээгүй | [`98f1a6c`](https://github.com/tsegmid12/F.CSA313-lab15/commit/98f1a6cd42c2d2f48d65f3d37306fd4c5b3281fb) | [50259439293](https://github.com/tsegmid12/F.CSA313-lab15/actions/runs/50259439293) | Checkstyle ногоон; 12 тест ногоон; JaCoCo 0.70, шаардлага 0.80 тул build уналаа | [`results/pr2/02-jacoco-failure.txt`](results/pr2/02-jacoco-failure.txt) |
+| 3 — `percentOf` тестүүд нэмсэн | [`ac71c0f`](https://github.com/tsegmid12/F.CSA313-lab15/commit/ac71c0f2b3e18d53b7a4faa705c0396988c640cb) | [50259638444](https://github.com/tsegmid12/F.CSA313-lab15/actions/runs/50259638444) | 14 тест, 0 failure/error/skipped; Checkstyle ногоон; JaCoCo босго хангагдсан; build ногоон | [`results/pr2/03-final-success.txt`](results/pr2/03-final-success.txt) |
 
-Тестүүд нэмэх/хасах/сөрөг үржвэр, бүхэл хуваалт, эерэг эсвэл сөрөг оролттой тэг рүү тайрах, тэгт хуваахад exception/message шалгана.
+Commit SHA, run холбоос, локал/remote логийн ялгааг [`results/pr2/commit-shas.md`](results/pr2/commit-shas.md)-д нэгтгэсэн. Локал үе шатны output тусдаа байна: [`01-checkstyle-local.txt`](results/pr2/01-checkstyle-local.txt), [`02-jacoco-local.txt`](results/pr2/02-jacoco-local.txt), [`03-final-success-local.txt`](results/pr2/03-final-success-local.txt). PR #2-д одоогоор хүний review/approval байхгүй тул merge хийгээгүй.
 
-## Хэсэг 3 — Review
+## Эцсийн локал баталгаажуулалт
 
-AI review-ийн ашигласан prompt, бодит review гаралт, хувилбарын мэдээллийн боломжит хязгаарыг [`review-ai.md`](review-ai.md)-д хадгалсан. Review-ийн хоёр нэмэлт хил хязгаарын саналын тестүүд одоогийн локал өөрчлөлтөд нэмэгдсэн. Оюутны өөрийн 1 цагийн завсарлагааны дараах checklist review, 2+ inline comment, шийдвэр/хариу одоогоор хийгдээгүй; эдгээрийг хийсэн гэж тайлагнаагүй.
+PR #2-ын Stage 3 код дээр `mvn -B clean verify` бодитоор ажиллуулсан. [`results/final-verification.txt`](results/final-verification.txt)-ийн гаралт: Checkstyle 0 зөрчил, 14 тест бүгд амжилттай, skipped 0, JaCoCo босго хангагдсан, `BUILD SUCCESS`. Энэхүү шалгалт нь `ac71c0f2b3e18d53b7a4faa705c0396988c640cb` кодын хувилбарт хамаарна. Өмнөх clean-clone log нь PR #1-ийн 12 тесттэй хувилбарынх; PR #2 Stage 3-ын clean-clone үр дүн гэж андуурч болохгүй.
 
-## Хэсэг 4 — PR #2
+## Нотолгооны хавтас
 
-PR #2-ын Checkstyle → JaCoCo улаан → ногоон CI дараалал одоогоор эхлээгүй. PR #1-ийн өөрийн review дуусаж, нэгтгэсний дараа PR #2-ын commit бүрийн бодит логийг `results/`-д нэмж README-ийн эцсийн тайланг шинэчилнэ.
+```text
+results/
+├── versions.txt
+├── final-verification.txt
+├── direct-push-rejected.txt
+├── clean-clone-verify.txt
+├── mvn-verify-start.txt
+├── mvn-verify-pr1.txt
+├── mvn-verify-pr1-final.txt
+├── pr1/
+│   └── review-evidence.md
+└── pr2/
+    ├── 01-checkstyle-failure.txt
+    ├── 01-checkstyle-local.txt
+    ├── 02-jacoco-failure.txt
+    ├── 02-jacoco-local.txt
+    ├── 03-final-success.txt
+    ├── 03-final-success-local.txt
+    └── commit-shas.md
+```
 
-## Төлөв
+`results/pr2/*-failure.txt` болон `03-final-success.txt` нь GitHub Actions job log-оос хадгалсан бодит remote output; `*-local.txt` нь локал Maven ажиллагааны output. `results/final-verification.txt` нь эцсийн локал `mvn -B clean verify` гаралт.
 
-Локал PR #1 build одоогоор 12 тесттэй ногоон. Гэхдээ хүний self-review болон PR #2-ын улаан-ногоон CI түүх дутуу тул энэ README нь одоогийн явцыг тайлагнаж байгаа бөгөөд лабораторийн эцсийн шаардлага хангагдсан гэж мэдэгдэхгүй.
+## Шаардлагын үнэлгээ
+
+| Шаардлага | Төлөв | Нотолгоо / үлдсэн ажил |
+|---|---|---|
+| Одоогийн `main` branch protection, required `build` | PASS | Protection идэвхтэй; PR шаарддаг, `build` required, strict; approval 0 (solo тохиргоо) |
+| `main`-д шууд push хийгээгүй байх | FAIL | `a3006d5` шууд push-ээр `main`-д орсон; түүхийг өөрчлөхгүй, нуун дарагдуулахгүй |
+| PR #1 код, тест, CI | PARTIAL | 12 тест ногоон; PR #1 merged боловч review 0, inline thread 0 |
+| PR #1-ийн оюутны хүний self-review | FAIL | `results/pr1/review-evidence.md`-д заасан inline review-г бодитоор илгээх; merged PR дээр боломжгүй бол багшаас заавар авах |
+| PR #2 Checkstyle улаан → JaCoCo улаан → ногоон | PASS | Гурван commit, гурван бодит Actions log: `results/pr2/` |
+| PR #2 review ба merge | NOT VERIFIED | PR нээлттэй, хүний review байхгүй; review-г оруулж, шаардлагатай CI-г шалгасны дараа л merge хийх |
+| Эцсийн локал Maven verify | PASS | 14 тест, Checkstyle 0, JaCoCo босго хангагдсан; `results/final-verification.txt` |
+| PR #2 Stage 3 clean clone | NOT VERIFIED | Одоогийн clean-clone log PR #1 хувилбарынх; `feature/percent`-ийг шинэ хавтсанд clone хийгээд `mvn -B clean verify` ажиллуулж нотолгоог шинэчлэх |
+| Teams Assignment-д root линк Turn in | NOT VERIFIED | Оюутан Teams-д өөрөө илгээж баталгаажуулна |
+
+## Оюутны хийх үлдсэн алхмууд
+
+1. PR #1 дээрх review evidence зааврын дагуу хүний 2+ inline comment оруулах боломжийг шалгах; merged PR хязгаарлавал багшаас шийдэл авах.
+2. PR #2-д шаардлагатай хүний review-г GitHub дээр бодитоор хийж, review/CI бэлэн болтол merge хийхгүй байх.
+3. `feature/percent`-ийг шинэ хавтсанд clone хийгээд `mvn -B clean verify`-г дахин ажиллуулж clean-clone нотолгоо бүрдүүлэх.
+4. Repository root URL-ийг Teams Assignment-д хугацаанд нь **Turn in** хийх.
+
+## Дүгнэлт
+
+Энэ ажлаар Checkstyle, JUnit болон JaCoCo нь өөр өөр асуудлыг тус тусад нь илрүүлдэгийг CI-ийн бодит гурван үе шатаар харууллаа. Эхний PR #2 commit Checkstyle-ийн зургаан зөрчлөөс болж унасан. Style зассаны дараа 12 тест ногоон байсан ч JaCoCo-ийн 0.70 хамралт 0.80 босго хүрээгүй тул build дахин унасан. `percentOf`-ийн тестүүд нэмсний дараах CI-д 14 тест амжилттай болж, Checkstyle болон JaCoCo хоёулаа ногоон болсон. Локал `mvn -B clean verify` мөн 14 тест, 0 алдаа, 0 skipped үр дүнтэй дууссан. Гэсэн хэдий ч хэрэглэгчийн хүсэлтээр хамгаалалтыг түр салган `main` руу шууд push хийсэн нь даалгаврын workflow-г зөрчсөн бөгөөд түүхийг өөрчлөхгүйгээр арилгах боломжгүй. PR #1-ийн хүний review, PR #2-ын review болон Stage 3 clean-clone нотолгоо дутуу; Teams-д Turn in хийхийг зөвхөн оюутан баталгаажуулна. Иймээс одоогийн баримтаар repository-г бүрэн PASS гэж зарлахгүй, нийт үнэлгээ **FAIL** байна.
