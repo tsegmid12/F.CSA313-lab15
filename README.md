@@ -59,6 +59,15 @@ GitHub Actions workflow-ийн бодит тохиргоо: [`.github/workflows/
 
 GitHub-ийн шалгалтаар PR #1-д submitted review 0, inline review thread 0 байсан. [`review-ai.md`](review-ai.md)-ийн AI хариулт нь оюутны хүний review-г орлохгүй. PR #1 шууд push-ийн дараа merged болсон тул шаардлагатай 2+ хүний inline review одоогоор нотлогдоогүй; GitHub merged PR дээр review эхлүүлэхийг зөвшөөрөх эсэх нь тодорхойгүй. Бодит student review байхгүйг [`results/pr1/review-evidence.md`](results/pr1/review-evidence.md)-д тэмдэглэж, код дээр тулгуурласан хоёр саналын comment болон GitHub-д илгээх алхмыг тусад нь өгсөн.
 
+### Review findings-ийн бүртгэл
+
+Доорх нь одоогийн кодоос харагдах, review хийхэд тохирох хоёр асуудлын сэдэв юм. Эдгээр нь GitHub дээр тавьсан бодит inline comment биш; comment болон авторын хариу/засварыг хүн PR дээр хийж байж review шаардлагыг хангана.
+
+| № | Эх файл, мөр | Review finding / асуулт | Бодит GitHub төлөв |
+|---|---|---|---|
+| 1 | [`Calculator.java:22`](src/main/java/mn/edu/must/sqat/Calculator.java#L22) | `int` үржвэр overflow болоход утга wrap хийж буцна. `Integer.MAX_VALUE * 2`-ын хүлээгдэх бодлогыг тодорхойлж, тестлэх шаардлагатай юу? | Илгээгээгүй; inline comment, авторын хариу/засвар байхгүй |
+| 2 | [`Calculator.java:27`](src/main/java/mn/edu/must/sqat/Calculator.java#L27) | `Integer.MIN_VALUE / -1` нь `int`-д багтахгүй тул Java `Integer.MIN_VALUE` буцаана. Энэ overflow кейсийн хүлээгдэх үр дүнг тодорхойлж, тест нэмэх үү? | Илгээгээгүй; inline comment, авторын хариу/засвар байхгүй |
+
 ## PR #2 — Checkstyle → JaCoCo → ногоон CI
 
 [PR #2](https://github.com/tsegmid12/F.CSA313-lab15/pull/2) нь `feature/percent` дээр нээлттэй, **одоогоор merge хийгдээгүй**. Гурван тусдаа кодын commit болон GitHub Actions run нь улаан → улаан → ногоон дарааллыг бодитоор харуулна.
@@ -70,6 +79,13 @@ GitHub-ийн шалгалтаар PR #1-д submitted review 0, inline review th
 | 3 — `percentOf` тестүүд нэмсэн | [`ac71c0f`](https://github.com/tsegmid12/F.CSA313-lab15/commit/ac71c0f2b3e18d53b7a4faa705c0396988c640cb) | [50259638444](https://github.com/tsegmid12/F.CSA313-lab15/actions/runs/50259638444) | 14 тест, 0 failure/error/skipped; Checkstyle ногоон; JaCoCo босго хангагдсан; build ногоон | [`results/pr2/03-final-success.txt`](results/pr2/03-final-success.txt) |
 
 Commit SHA, run холбоос, локал/remote логийн ялгааг [`results/pr2/commit-shas.md`](results/pr2/commit-shas.md)-д нэгтгэсэн. Локал үе шатны output тусдаа байна: [`01-checkstyle-local.txt`](results/pr2/01-checkstyle-local.txt), [`02-jacoco-local.txt`](results/pr2/02-jacoco-local.txt), [`03-final-success-local.txt`](results/pr2/03-final-success-local.txt). Нотолгоо ба README-г оруулсан `42245c4` commit-ийн Actions run [50260203644](https://github.com/tsegmid12/F.CSA313-lab15/actions/runs/50260203644) мөн амжилттай. Энэ нь гурван үе шатны кодын commit биш, баримт/нотолгооны commit юм. PR #2-д одоогоор хүний review/approval байхгүй тул merge хийгээгүй.
+
+### Улаан CI-ийн бодит логийн мөрүүд
+
+| Gate | GitHub Actions логийн бодит мөр | Эх сурвалж |
+|---|---|---|
+| Checkstyle | `There are 6 errors reported by Checkstyle 9.3 with checkstyle.xml ruleset.` (`BUILD FAILURE`) | [`01-checkstyle-failure.txt:201`](results/pr2/01-checkstyle-failure.txt#L201), [`:209`](results/pr2/01-checkstyle-failure.txt#L209) |
+| JaCoCo | `Rule violated for bundle lab15-review-ci: lines covered ratio is 0.70, but expected minimum is 0.80` (`BUILD FAILURE`) | [`02-jacoco-failure.txt:241`](results/pr2/02-jacoco-failure.txt#L241), [`:243`](results/pr2/02-jacoco-failure.txt#L243) |
 
 ## Эцсийн локал баталгаажуулалт
 
@@ -107,15 +123,14 @@ results/
 
 | Шаардлага | Төлөв | Нотолгоо / үлдсэн ажил |
 |---|---|---|
-| Одоогийн `main` branch protection, required `build` | PASS | Protection идэвхтэй; PR шаарддаг, `build` required, strict; approval 0 (solo тохиргоо) |
-| `main`-д шууд push хийгээгүй байх | FAIL | `a3006d5` шууд push-ээр `main`-д орсон; түүхийг өөрчлөхгүй, нуун дарагдуулахгүй |
-| PR #1 код, тест, CI | PARTIAL | 12 тест ногоон; PR #1 merged боловч review 0, inline thread 0 |
-| PR #1-ийн оюутны хүний self-review | FAIL | `results/pr1/review-evidence.md`-д заасан inline review-г бодитоор илгээх; merged PR дээр боломжгүй бол багшаас заавар авах |
-| PR #2 Checkstyle улаан → JaCoCo улаан → ногоон | PASS | Гурван commit, гурван бодит Actions log: `results/pr2/` |
-| PR #2 review ба merge | NOT VERIFIED | PR нээлттэй, хүний review байхгүй; review-г оруулж, шаардлагатай CI-г шалгасны дараа л merge хийх |
+| Public repository, Teams Assignment-д хугацаанд нь Turn in | NOT VERIFIED | Repository: https://github.com/tsegmid12/F.CSA313-lab15; Teams Turn in-ийг зөвхөн оюутан баталгаажуулна |
+| `main` хамгаалалт + `results/direct-push-rejected.txt` | PASS | PR шаарддаг, `build` required; бодит rejected push нотолгоо файлд байна |
+| PR #1: What/Why/How, multiply/divide, `assertThrows`, ногоон CI, merged | PASS | PR body-д What/Why/How; 12 тест, `assertThrows`, ногоон CI; GitHub merged гэж бүртгэсэн. Merge нь protection-ийг түр салгасан шууд push-ийн дараа болсон |
+| Review: 2+ бодит inline finding, авторын reply/fix, шаардлагатай approval | FAIL | PR #1-д submitted review 0, inline thread 0. Дээрх findings хүснэгт бол санал болохоос GitHub review evidence биш |
+| PR #2: 3+ commit, Checkstyle улаан → JaCoCo улаан → ногоон, merge | FAIL | Гурван кодын үе шат болон лог бодит; PR #2 нээлттэй, merge хийгдээгүй |
+| README: findings хүснэгт, хоёр улаан CI логийн мөр, 6–8 өгүүлбэрийн дүгнэлт | PARTIAL | Хүснэгт, бодит логийн мөр нэмсэн; findings нь бодит inline review биш. Дүгнэлт 8 өгүүлбэр |
 | Эцсийн локал Maven verify | PASS | 14 тест, Checkstyle 0, JaCoCo босго хангагдсан; `results/final-verification.txt` |
 | PR #2 Stage 3 clean clone | PASS | Remote `feature/percent`, cloned HEAD `42245c4`; `results/pr2/clean-clone-verify.txt` |
-| Teams Assignment-д root линк Turn in | NOT VERIFIED | Оюутан Teams-д өөрөө илгээж баталгаажуулна |
 
 ## Оюутны хийх үлдсэн алхмууд
 
