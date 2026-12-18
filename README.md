@@ -64,7 +64,7 @@ mvn -B verify
 | `results/mvn-verify-pr1.txt` | PR #1-ийн эхний хувилбар: 10 тест, 0 алдаа |
 | `results/mvn-verify-pr1-final.txt` | Хилийн нэмэлт кейстэй хувилбар: 12 тест, 0 алдаа, 0 Checkstyle зөрчил, JaCoCo босго хангагдсан |
 | `results/clean-clone-verify.txt` | Remote feature branch-ийг шинэ түр хавтсанд clone хийж шалгасан: 12 тест ногоон |
-| GitHub Actions | PR #1-ийн head `504c8fe` дээр `build` check амжилттай; branch protection дараагийн commit бүрд шинэ `build` check шаардана |
+| GitHub Actions | PR #1-ийн код болон баримтын commit-уудын `build` check амжилттай; branch protection өөрчлөлт бүрд `build` check шаардана |
 
 Тестүүд нэмэх/хасах/сөрөг үржвэр, бүхэл хуваалт, эерэг эсвэл сөрөг оролттой тэг рүү тайрах, тэгт хуваахад exception/message шалгана.
 
