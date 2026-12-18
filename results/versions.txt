@@ -1,0 +1,17 @@
+COMMAND: java -version
+
+openjdk version "17.0.21.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Microsoft-16142590 (build 17.0.21.1+2-LTS)
+OpenJDK 64-Bit Server VM Microsoft-16142590 (build 17.0.21.1+2-LTS, mixed mode, sharing)
+
+COMMAND: mvn -version
+
+
+MAVEN INSTALL: Apache Maven 3.10.3; official Apache archive; SHA-512 verified.
+COMMAND: mvn -version
+
+Apache Maven 3.10.3 (4234abdc589185140e07bdddc1df8641e20288df)
+Maven home: C:\Users\tsegm\AppData\Local\Temp\lab15-maven-c9ecf2fa53f64d4594654523a689f91a\apache-maven-3.10.3
+Java version: 17.0.21.1, vendor: Microsoft, runtime: C:\Program Files\Microsoft\jdk-17.0.21.103-hotspot
+Default locale: en_US, platform encoding: Cp1252, time zone: Asia/Ulaanbaatar
+OS name: "windows 11", version: "10.0", arch: "amd64", family: "windows"
