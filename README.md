@@ -69,11 +69,13 @@ GitHub-ийн шалгалтаар PR #1-д submitted review 0, inline review th
 | 2 — style зассан, тест нэмээгүй | [`98f1a6c`](https://github.com/tsegmid12/F.CSA313-lab15/commit/98f1a6cd42c2d2f48d65f3d37306fd4c5b3281fb) | [50259439293](https://github.com/tsegmid12/F.CSA313-lab15/actions/runs/50259439293) | Checkstyle ногоон; 12 тест ногоон; JaCoCo 0.70, шаардлага 0.80 тул build уналаа | [`results/pr2/02-jacoco-failure.txt`](results/pr2/02-jacoco-failure.txt) |
 | 3 — `percentOf` тестүүд нэмсэн | [`ac71c0f`](https://github.com/tsegmid12/F.CSA313-lab15/commit/ac71c0f2b3e18d53b7a4faa705c0396988c640cb) | [50259638444](https://github.com/tsegmid12/F.CSA313-lab15/actions/runs/50259638444) | 14 тест, 0 failure/error/skipped; Checkstyle ногоон; JaCoCo босго хангагдсан; build ногоон | [`results/pr2/03-final-success.txt`](results/pr2/03-final-success.txt) |
 
-Commit SHA, run холбоос, локал/remote логийн ялгааг [`results/pr2/commit-shas.md`](results/pr2/commit-shas.md)-д нэгтгэсэн. Локал үе шатны output тусдаа байна: [`01-checkstyle-local.txt`](results/pr2/01-checkstyle-local.txt), [`02-jacoco-local.txt`](results/pr2/02-jacoco-local.txt), [`03-final-success-local.txt`](results/pr2/03-final-success-local.txt). PR #2-д одоогоор хүний review/approval байхгүй тул merge хийгээгүй.
+Commit SHA, run холбоос, локал/remote логийн ялгааг [`results/pr2/commit-shas.md`](results/pr2/commit-shas.md)-д нэгтгэсэн. Локал үе шатны output тусдаа байна: [`01-checkstyle-local.txt`](results/pr2/01-checkstyle-local.txt), [`02-jacoco-local.txt`](results/pr2/02-jacoco-local.txt), [`03-final-success-local.txt`](results/pr2/03-final-success-local.txt). Нотолгоо ба README-г оруулсан `42245c4` commit-ийн Actions run [50260203644](https://github.com/tsegmid12/F.CSA313-lab15/actions/runs/50260203644) мөн амжилттай. Энэ нь гурван үе шатны кодын commit биш, баримт/нотолгооны commit юм. PR #2-д одоогоор хүний review/approval байхгүй тул merge хийгээгүй.
 
 ## Эцсийн локал баталгаажуулалт
 
-PR #2-ын Stage 3 код дээр `mvn -B clean verify` бодитоор ажиллуулсан. [`results/final-verification.txt`](results/final-verification.txt)-ийн гаралт: Checkstyle 0 зөрчил, 14 тест бүгд амжилттай, skipped 0, JaCoCo босго хангагдсан, `BUILD SUCCESS`. Энэхүү шалгалт нь `ac71c0f2b3e18d53b7a4faa705c0396988c640cb` кодын хувилбарт хамаарна. Өмнөх clean-clone log нь PR #1-ийн 12 тесттэй хувилбарынх; PR #2 Stage 3-ын clean-clone үр дүн гэж андуурч болохгүй.
+PR #2-ын Stage 3 код дээр `mvn -B clean verify` бодитоор ажиллуулсан. [`results/final-verification.txt`](results/final-verification.txt)-ийн гаралт: Checkstyle 0 зөрчил, 14 тест бүгд амжилттай, skipped 0, JaCoCo босго хангагдсан, `BUILD SUCCESS`. Энэхүү локал шалгалт нь `ac71c0f2b3e18d53b7a4faa705c0396988c640cb` кодын хувилбарт хамаарна.
+
+Remote `feature/percent` branch-ийг шинэ түр хавтсанд clone хийж, cloned HEAD `42245c4` дээр `mvn -B clean verify` ажиллуулсан. [`results/pr2/clean-clone-verify.txt`](results/pr2/clean-clone-verify.txt)-д бодит гаралт бий: 14 тест, 0 failure/error/skipped, Checkstyle 0 зөрчил, JaCoCo босго хангагдсан, `BUILD SUCCESS`. Өмнөх [`results/clean-clone-verify.txt`](results/clean-clone-verify.txt) нь PR #1-ийн 12 тесттэй clean-clone шалгалт тул тусдаа хэвээр хадгалсан.
 
 ## Нотолгооны хавтас
 
@@ -95,6 +97,7 @@ results/
     ├── 02-jacoco-local.txt
     ├── 03-final-success.txt
     ├── 03-final-success-local.txt
+    ├── clean-clone-verify.txt
     └── commit-shas.md
 ```
 
@@ -111,16 +114,15 @@ results/
 | PR #2 Checkstyle улаан → JaCoCo улаан → ногоон | PASS | Гурван commit, гурван бодит Actions log: `results/pr2/` |
 | PR #2 review ба merge | NOT VERIFIED | PR нээлттэй, хүний review байхгүй; review-г оруулж, шаардлагатай CI-г шалгасны дараа л merge хийх |
 | Эцсийн локал Maven verify | PASS | 14 тест, Checkstyle 0, JaCoCo босго хангагдсан; `results/final-verification.txt` |
-| PR #2 Stage 3 clean clone | NOT VERIFIED | Одоогийн clean-clone log PR #1 хувилбарынх; `feature/percent`-ийг шинэ хавтсанд clone хийгээд `mvn -B clean verify` ажиллуулж нотолгоог шинэчлэх |
+| PR #2 Stage 3 clean clone | PASS | Remote `feature/percent`, cloned HEAD `42245c4`; `results/pr2/clean-clone-verify.txt` |
 | Teams Assignment-д root линк Turn in | NOT VERIFIED | Оюутан Teams-д өөрөө илгээж баталгаажуулна |
 
 ## Оюутны хийх үлдсэн алхмууд
 
 1. PR #1 дээрх review evidence зааврын дагуу хүний 2+ inline comment оруулах боломжийг шалгах; merged PR хязгаарлавал багшаас шийдэл авах.
 2. PR #2-д шаардлагатай хүний review-г GitHub дээр бодитоор хийж, review/CI бэлэн болтол merge хийхгүй байх.
-3. `feature/percent`-ийг шинэ хавтсанд clone хийгээд `mvn -B clean verify`-г дахин ажиллуулж clean-clone нотолгоо бүрдүүлэх.
-4. Repository root URL-ийг Teams Assignment-д хугацаанд нь **Turn in** хийх.
+3. Repository root URL-ийг Teams Assignment-д хугацаанд нь **Turn in** хийх.
 
 ## Дүгнэлт
 
-Энэ ажлаар Checkstyle, JUnit болон JaCoCo нь өөр өөр асуудлыг тус тусад нь илрүүлдэгийг CI-ийн бодит гурван үе шатаар харууллаа. Эхний PR #2 commit Checkstyle-ийн зургаан зөрчлөөс болж унасан. Style зассаны дараа 12 тест ногоон байсан ч JaCoCo-ийн 0.70 хамралт 0.80 босго хүрээгүй тул build дахин унасан. `percentOf`-ийн тестүүд нэмсний дараах CI-д 14 тест амжилттай болж, Checkstyle болон JaCoCo хоёулаа ногоон болсон. Локал `mvn -B clean verify` мөн 14 тест, 0 алдаа, 0 skipped үр дүнтэй дууссан. Гэсэн хэдий ч хэрэглэгчийн хүсэлтээр хамгаалалтыг түр салган `main` руу шууд push хийсэн нь даалгаврын workflow-г зөрчсөн бөгөөд түүхийг өөрчлөхгүйгээр арилгах боломжгүй. PR #1-ийн хүний review, PR #2-ын review болон Stage 3 clean-clone нотолгоо дутуу; Teams-д Turn in хийхийг зөвхөн оюутан баталгаажуулна. Иймээс одоогийн баримтаар repository-г бүрэн PASS гэж зарлахгүй, нийт үнэлгээ **FAIL** байна.
+Энэ ажлаар Checkstyle, JUnit болон JaCoCo нь өөр өөр асуудлыг тус тусад нь илрүүлдэгийг CI-ийн бодит гурван үе шатаар харууллаа. Эхний PR #2 commit Checkstyle-ийн зургаан зөрчлөөс болж унасан. Style зассаны дараа 12 тест ногоон байсан ч JaCoCo-ийн 0.70 хамралт 0.80 босго хүрээгүй тул build дахин унасан. `percentOf`-ийн тестүүд нэмсний дараах CI-д 14 тест амжилттай болж, Checkstyle болон JaCoCo хоёулаа ногоон болсон. Локал болон clean-clone `mvn -B clean verify` шалгалтууд 14 тест, 0 алдаа, 0 skipped үр дүнтэй дууссан. Гэсэн хэдий ч хэрэглэгчийн хүсэлтээр хамгаалалтыг түр салган `main` руу шууд push хийсэн нь даалгаврын workflow-г зөрчсөн бөгөөд түүхийг өөрчлөхгүйгээр арилгах боломжгүй. PR #1-ийн хүний review болон PR #2-ын review дутуу; Teams-д Turn in хийхийг зөвхөн оюутан баталгаажуулна. Иймээс одоогийн баримтаар repository-г бүрэн PASS гэж зарлахгүй, нийт үнэлгээ **FAIL** байна.

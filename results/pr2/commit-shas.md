@@ -17,3 +17,7 @@ Local command outputs are separately identified as local runs:
 - [`03-final-success-local.txt`](03-final-success-local.txt)
 
 No human review or approval has been recorded for PR #2; it has not been merged.
+
+## Additional verification/documentation commit
+
+Commit `42245c45fd817e895febe55c0248b764012f3d4c` records the initial evidence and README update. Its GitHub Actions run [50260203644](https://github.com/tsegmid12/F.CSA313-lab15/actions/runs/50260203644) completed successfully. A subsequent fresh clone of remote `feature/percent` at that exact HEAD passed `mvn -B clean verify`; the actual output is [`clean-clone-verify.txt`](clean-clone-verify.txt).
