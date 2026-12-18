@@ -95,8 +95,9 @@ class CalculatorTest {
     @Test
     @DisplayName("divide: int overflow exception")
     void divideOverflowThrows() {
-        assertThrows(ArithmeticException.class,
+        ArithmeticException exception = assertThrows(ArithmeticException.class,
                 () -> calc.divide(Integer.MIN_VALUE, -1));
+        assertEquals("Хуваалтын үр дүн int хязгаараас хэтэрлээ", exception.getMessage());
     }
 
     @Test
