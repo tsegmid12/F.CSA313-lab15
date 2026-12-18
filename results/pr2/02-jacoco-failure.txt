@@ -1,0 +1,289 @@
+SOURCE: GitHub Actions job log
+RUN: https://github.com/tsegmid12/F.CSA313-lab15/actions/runs/50259439293
+COMMIT: 98f1a6cd42c2d2f48d65f3d37306fd4c5b3281fb
+JOB ID: 155014142912
+
+2026-12-18T08:44:03.9753602Z Current runner version: '2.338.2'
+2026-12-18T08:44:03.9772115Z ##[group]Runner Image Provisioner
+2026-12-18T08:44:03.9772864Z Hosted Compute Agent
+2026-12-18T08:44:03.9773221Z Version: 20261207.648
+2026-12-18T08:44:03.9773629Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-18T08:44:03.9774103Z Build Date: 2026-12-07T12:11:09Z
+2026-12-18T08:44:03.9774500Z Worker ID: {8572a9c8-7126-4207-9968-731dcb89351f}
+2026-12-18T08:44:03.9774935Z Region: southcentralus
+2026-12-18T08:44:03.9775293Z Cloud: Azure
+2026-12-18T08:44:03.9775644Z ##[endgroup]
+2026-12-18T08:44:03.9776698Z ##[group]Operating System
+2026-12-18T08:44:03.9777058Z Ubuntu
+2026-12-18T08:44:03.9777360Z 26.04.1
+2026-12-18T08:44:03.9777721Z LTS
+2026-12-18T08:44:03.9778061Z ##[endgroup]
+2026-12-18T08:44:03.9778450Z ##[group]Runner Image
+2026-12-18T08:44:03.9778807Z Image: ubuntu-26.04
+2026-12-18T08:44:03.9779133Z Version: 20261214.36.1
+2026-12-18T08:44:03.9779964Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-18T08:44:03.9780832Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-18T08:44:03.9781416Z ##[endgroup]
+2026-12-18T08:44:03.9782077Z ##[group]GITHUB_TOKEN Permissions
+2026-12-18T08:44:03.9783515Z Contents: read
+2026-12-18T08:44:03.9783853Z Metadata: read
+2026-12-18T08:44:03.9784250Z ##[endgroup]
+2026-12-18T08:44:03.9785605Z Secret source: Actions
+2026-12-18T08:44:03.9786234Z Cache mode: write
+2026-12-18T08:44:03.9786664Z Prepare workflow directory
+2026-12-18T08:44:03.9991766Z Prepare all required actions
+2026-12-18T08:44:04.0025460Z Getting action download info
+2026-12-18T08:44:04.3414628Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-18T08:44:04.4592090Z Download action repository 'actions/setup-java@v6' (SHA:d1374f8ac74474200d16ef8ecee22c7ae7a51880)
+2026-12-18T08:44:05.2947203Z Complete job name: build
+2026-12-18T08:44:05.3467909Z ##[group]Run actions/checkout@v7
+2026-12-18T08:44:05.3468386Z with:
+2026-12-18T08:44:05.3468645Z   repository: tsegmid12/F.CSA313-lab15
+2026-12-18T08:44:05.3470827Z   token: ***
+2026-12-18T08:44:05.3471069Z   ssh-strict: true
+2026-12-18T08:44:05.3471321Z   ssh-user: git
+2026-12-18T08:44:05.3471585Z   persist-credentials: true
+2026-12-18T08:44:05.3471865Z   clean: true
+2026-12-18T08:44:05.3472137Z   sparse-checkout-cone-mode: true
+2026-12-18T08:44:05.3472432Z   fetch-depth: 1
+2026-12-18T08:44:05.3472813Z   fetch-tags: false
+2026-12-18T08:44:05.3473070Z   show-progress: true
+2026-12-18T08:44:05.3473330Z   lfs: false
+2026-12-18T08:44:05.3473580Z   submodules: false
+2026-12-18T08:44:05.3473852Z   set-safe-directory: true
+2026-12-18T08:44:05.3474143Z   allow-unsafe-pr-checkout: false
+2026-12-18T08:44:05.3474509Z ##[endgroup]
+2026-12-18T08:44:05.4188790Z Syncing repository: tsegmid12/F.CSA313-lab15
+2026-12-18T08:44:05.4190373Z ##[group]Getting Git version info
+2026-12-18T08:44:05.4191161Z Working directory is '/home/runner/work/F.CSA313-lab15/F.CSA313-lab15'
+2026-12-18T08:44:05.4192169Z [command]/usr/bin/git version
+2026-12-18T08:44:05.4196520Z git version 2.56.1
+2026-12-18T08:44:05.4209259Z ##[endgroup]
+2026-12-18T08:44:05.4217220Z Temporarily overriding HOME='/home/runner/work/_temp/a3ad5093-41e0-4396-a12a-69960d3c1988' before making global git config changes
+2026-12-18T08:44:05.4218516Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-18T08:44:05.4220369Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/F.CSA313-lab15/F.CSA313-lab15
+2026-12-18T08:44:05.4275684Z Deleting the contents of '/home/runner/work/F.CSA313-lab15/F.CSA313-lab15'
+2026-12-18T08:44:05.4278069Z ##[group]Determining repository object format
+2026-12-18T08:44:05.4279303Z ##[endgroup]
+2026-12-18T08:44:05.4279898Z ##[group]Initializing the repository
+2026-12-18T08:44:05.4282846Z [command]/usr/bin/git init /home/runner/work/F.CSA313-lab15/F.CSA313-lab15
+2026-12-18T08:44:05.4382327Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-18T08:44:05.4383576Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-18T08:44:05.4384091Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-18T08:44:05.4384518Z hint: call:
+2026-12-18T08:44:05.4384749Z hint:
+2026-12-18T08:44:05.4385169Z hint: 	git config --global init.defaultBranch <name>
+2026-12-18T08:44:05.4385585Z hint:
+2026-12-18T08:44:05.4385984Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-18T08:44:05.4387009Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-18T08:44:05.4387824Z hint:
+2026-12-18T08:44:05.4388293Z hint: 	git branch -m <name>
+2026-12-18T08:44:05.4388850Z hint:
+2026-12-18T08:44:05.4389625Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-18T08:44:05.4413975Z Initialized empty Git repository in /home/runner/work/F.CSA313-lab15/F.CSA313-lab15/.git/
+2026-12-18T08:44:05.4449140Z [command]/usr/bin/git remote add origin https://github.com/tsegmid12/F.CSA313-lab15
+2026-12-18T08:44:05.4469247Z ##[endgroup]
+2026-12-18T08:44:05.4469917Z ##[group]Disabling automatic garbage collection
+2026-12-18T08:44:05.4470542Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-18T08:44:05.4500914Z ##[endgroup]
+2026-12-18T08:44:05.4501651Z ##[group]Setting up auth
+2026-12-18T08:44:05.4502294Z Removing SSH command configuration
+2026-12-18T08:44:05.4509960Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-18T08:44:05.4541942Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-18T08:44:05.4888637Z Removing HTTP extra header
+2026-12-18T08:44:05.4894006Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-18T08:44:05.4921640Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-18T08:44:05.5141324Z Removing includeIf entries pointing to credentials config files
+2026-12-18T08:44:05.5146099Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-18T08:44:05.5180486Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T08:44:05.5402385Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-31542ddb-726b-4381-8109-f9cacaad373a.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-18T08:44:05.5438178Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/F.CSA313-lab15/F.CSA313-lab15/.git.path /home/runner/work/_temp/git-credentials-31542ddb-726b-4381-8109-f9cacaad373a.config
+2026-12-18T08:44:05.5467398Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/F.CSA313-lab15/F.CSA313-lab15/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-31542ddb-726b-4381-8109-f9cacaad373a.config
+2026-12-18T08:44:05.5497295Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-31542ddb-726b-4381-8109-f9cacaad373a.config
+2026-12-18T08:44:05.5525185Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-31542ddb-726b-4381-8109-f9cacaad373a.config
+2026-12-18T08:44:05.5550554Z ##[endgroup]
+2026-12-18T08:44:05.5550996Z ##[group]Fetching the repository
+2026-12-18T08:44:05.5555621Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +58e5cb0a72c81ffa7e0a7ea021566dbc6d712cfa:refs/remotes/pull/2/merge
+2026-12-18T08:44:05.8930382Z From https://github.com/tsegmid12/F.CSA313-lab15
+2026-12-18T08:44:05.8932196Z  * [new ref]         58e5cb0a72c81ffa7e0a7ea021566dbc6d712cfa -> pull/2/merge
+2026-12-18T08:44:05.8935117Z ##[endgroup]
+2026-12-18T08:44:05.8936090Z ##[group]Determining the checkout info
+2026-12-18T08:44:05.8937277Z ##[endgroup]
+2026-12-18T08:44:05.8937907Z [command]/usr/bin/git sparse-checkout disable
+2026-12-18T08:44:05.8982054Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-18T08:44:05.9009367Z ##[group]Checking out the ref
+2026-12-18T08:44:05.9010434Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/2/merge
+2026-12-18T08:44:05.9060818Z Note: switching to 'refs/remotes/pull/2/merge'.
+2026-12-18T08:44:05.9061614Z 
+2026-12-18T08:44:05.9062201Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-18T08:44:05.9063541Z changes and commit them, and you can discard any commits you make in this
+2026-12-18T08:44:05.9064785Z state without impacting any branches by switching back to a branch.
+2026-12-18T08:44:05.9065488Z 
+2026-12-18T08:44:05.9065979Z If you want to create a new branch to retain commits you create, you may
+2026-12-18T08:44:05.9067356Z do so (now or later) by using -c with the switch command. Example:
+2026-12-18T08:44:05.9068190Z 
+2026-12-18T08:44:05.9068579Z   git switch -c <new-branch-name>
+2026-12-18T08:44:05.9069170Z 
+2026-12-18T08:44:05.9069607Z Or undo this operation with:
+2026-12-18T08:44:05.9070312Z 
+2026-12-18T08:44:05.9070775Z   git switch -
+2026-12-18T08:44:05.9071383Z 
+2026-12-18T08:44:05.9072215Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-18T08:44:05.9073715Z 
+2026-12-18T08:44:05.9075085Z HEAD is now at 58e5cb0 Merge 98f1a6cd42c2d2f48d65f3d37306fd4c5b3281fb into a3006d592fc08f004a8df9dc2b1e96d81b30c108
+2026-12-18T08:44:05.9079160Z ##[endgroup]
+2026-12-18T08:44:05.9109719Z [command]/usr/bin/git log -1 --format=%H
+2026-12-18T08:44:05.9131661Z 58e5cb0a72c81ffa7e0a7ea021566dbc6d712cfa
+2026-12-18T08:44:05.9536854Z ##[group]Run actions/setup-java@v6
+2026-12-18T08:44:05.9537945Z with:
+2026-12-18T08:44:05.9538710Z   distribution: temurin
+2026-12-18T08:44:05.9539646Z   java-version: 17
+2026-12-18T08:44:05.9540586Z   cache: maven
+2026-12-18T08:44:05.9541398Z   java-package: jdk
+2026-12-18T08:44:05.9542240Z   check-latest: false
+2026-12-18T08:44:05.9543278Z   force-download: false
+2026-12-18T08:44:05.9544219Z   set-default: true
+2026-12-18T08:44:05.9545014Z   server-id: github
+2026-12-18T08:44:05.9545750Z   mvn-repositories-include-central: true
+2026-12-18T08:44:05.9546528Z   mvn-repositories-prioritize-central: true
+2026-12-18T08:44:05.9547279Z   overwrite-settings: true
+2026-12-18T08:44:05.9547903Z   cache-read-only: false
+2026-12-18T08:44:05.9548490Z   job-status: success
+2026-12-18T08:44:05.9554040Z   token: ***
+2026-12-18T08:44:05.9554604Z   show-download-progress: false
+2026-12-18T08:44:05.9555374Z   problem-matcher: false
+2026-12-18T08:44:05.9556186Z ##[endgroup]
+2026-12-18T08:44:06.0102786Z ##[group]Installed distributions
+2026-12-18T08:44:06.0571406Z Resolved Java 17.0.21+2 from tool-cache
+2026-12-18T08:44:06.0572804Z Setting Java 17.0.21+2 as the default
+2026-12-18T08:44:06.0598327Z 
+2026-12-18T08:44:06.0598910Z Java configuration:
+2026-12-18T08:44:06.0599807Z   Distribution: temurin
+2026-12-18T08:44:06.0600665Z   Version: 17.0.21+2
+2026-12-18T08:44:06.0601984Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T08:44:06.0603315Z 
+2026-12-18T08:44:06.0614135Z ##[endgroup]
+2026-12-18T08:44:06.0645856Z Creating settings.xml with server-id: github
+2026-12-18T08:44:06.0647703Z Creating toolchains.xml for JDK version 17 from temurin
+2026-12-18T08:44:06.0656249Z Writing to /home/runner/.m2/settings.xml
+2026-12-18T08:44:06.0659851Z Writing to /home/runner/.m2/toolchains.xml
+2026-12-18T08:44:06.0667168Z Configured MAVEN_ARGS to include -ntp to suppress Maven transfer progress logs. Set 'show-download-progress: true' to keep the download progress output.
+2026-12-18T08:44:06.2317357Z Cache hit for: setup-java-Linux-x64-maven-f01a6c69c537dcd14658e7e1cbe9ec98dd815ded7a735645656f64eb91da616c
+2026-12-18T08:44:07.4096436Z Received 35489473 of 39683777 (89.4%), 33.8 MBs/sec
+2026-12-18T08:44:08.4105635Z Received 35489473 of 39683777 (89.4%), 16.9 MBs/sec
+2026-12-18T08:44:09.4119916Z Received 35489473 of 39683777 (89.4%), 11.3 MBs/sec
+2026-12-18T08:44:10.2424604Z Received 39683777 of 39683777 (100.0%), 9.9 MBs/sec
+2026-12-18T08:44:10.2428217Z Cache Size: ~38 MB (39683777 B)
+2026-12-18T08:44:10.2528125Z [command]/usr/bin/tar -xf /home/runner/work/_temp/0583bbd5-f500-4e11-be8e-862fbef75dce/cache.tzst -P -C /home/runner/work/F.CSA313-lab15/F.CSA313-lab15 --use-compress-program unzstd
+2026-12-18T08:44:10.3496004Z Cache restored successfully
+2026-12-18T08:44:10.3517322Z Cache restored from key: setup-java-Linux-x64-maven-f01a6c69c537dcd14658e7e1cbe9ec98dd815ded7a735645656f64eb91da616c
+2026-12-18T08:44:10.4133491Z ##[group]Run mvn -B verify
+2026-12-18T08:44:10.4133853Z [36;1mmvn -B verify[0m
+2026-12-18T08:44:10.4170469Z shell: /usr/bin/bash -e {0}
+2026-12-18T08:44:10.4170689Z env:
+2026-12-18T08:44:10.4170913Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T08:44:10.4171225Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T08:44:10.4171491Z   MAVEN_ARGS: -ntp
+2026-12-18T08:44:10.4171680Z ##[endgroup]
+2026-12-18T08:44:13.4093851Z [INFO] Scanning for projects...
+2026-12-18T08:44:13.4547059Z [INFO] 
+2026-12-18T08:44:13.4579055Z [INFO] ------------------< mn.edu.must.sqat:lab15-review-ci >------------------
+2026-12-18T08:44:13.4585857Z [INFO] Building lab15-review-ci 1.0
+2026-12-18T08:44:13.4586422Z [INFO]   from pom.xml
+2026-12-18T08:44:13.4586999Z [INFO] --------------------------------[ jar ]---------------------------------
+2026-12-18T08:44:13.5888816Z [INFO] 
+2026-12-18T08:44:13.5889887Z [INFO] --- checkstyle:3.3.1:check (checkstyle-check) @ lab15-review-ci ---
+2026-12-18T08:44:14.6729352Z [INFO] Starting audit...
+2026-12-18T08:44:14.6729980Z Audit done.
+2026-12-18T08:44:14.6785729Z [INFO] You have 0 Checkstyle violations.
+2026-12-18T08:44:14.6793662Z [INFO] 
+2026-12-18T08:44:14.6810141Z [INFO] --- jacoco:0.8.12:prepare-agent (default) @ lab15-review-ci ---
+2026-12-18T08:44:14.7263760Z [INFO] argLine set to -javaagent:/home/runner/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/home/runner/work/F.CSA313-lab15/F.CSA313-lab15/target/jacoco.exec
+2026-12-18T08:44:14.7291518Z [INFO] 
+2026-12-18T08:44:14.7340809Z [INFO] --- resources:3.4.0:resources (default-resources) @ lab15-review-ci ---
+2026-12-18T08:44:14.7807363Z [INFO] skip non existing resourceDirectory /home/runner/work/F.CSA313-lab15/F.CSA313-lab15/src/main/resources
+2026-12-18T08:44:14.7808427Z [INFO] 
+2026-12-18T08:44:14.7809091Z [INFO] --- compiler:3.15.0:compile (default-compile) @ lab15-review-ci ---
+2026-12-18T08:44:14.9084465Z [INFO] Recompiling the module because of changed source code.
+2026-12-18T08:44:14.9163795Z [INFO] Compiling 1 source file with javac [debug release 17] to target/classes
+2026-12-18T08:44:15.4437543Z [INFO] 
+2026-12-18T08:44:15.4463672Z [INFO] --- resources:3.4.0:testResources (default-testResources) @ lab15-review-ci ---
+2026-12-18T08:44:15.4483815Z [INFO] skip non existing resourceDirectory /home/runner/work/F.CSA313-lab15/F.CSA313-lab15/src/test/resources
+2026-12-18T08:44:15.4522913Z [INFO] 
+2026-12-18T08:44:15.4523364Z [INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ lab15-review-ci ---
+2026-12-18T08:44:15.4553599Z [INFO] Recompiling the module because of changed dependency.
+2026-12-18T08:44:15.4563542Z [INFO] Compiling 1 source file with javac [debug release 17] to target/test-classes
+2026-12-18T08:44:15.6161107Z [INFO] 
+2026-12-18T08:44:15.6161872Z [INFO] --- surefire:3.2.5:test (default-test) @ lab15-review-ci ---
+2026-12-18T08:44:15.7398746Z [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+2026-12-18T08:44:15.7773584Z [INFO] 
+2026-12-18T08:44:15.7774272Z [INFO] -------------------------------------------------------
+2026-12-18T08:44:15.7775162Z [INFO]  T E S T S
+2026-12-18T08:44:15.7775527Z [INFO] -------------------------------------------------------
+2026-12-18T08:44:16.6423720Z [INFO] Running mn.edu.must.sqat.CalculatorTest
+2026-12-18T08:44:16.7255306Z [INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.070 s -- in mn.edu.must.sqat.CalculatorTest
+2026-12-18T08:44:16.7544501Z [INFO] 
+2026-12-18T08:44:16.7544930Z [INFO] Results:
+2026-12-18T08:44:16.7545132Z [INFO] 
+2026-12-18T08:44:16.7545358Z [INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
+2026-12-18T08:44:16.7545632Z [INFO] 
+2026-12-18T08:44:16.7569149Z [INFO] 
+2026-12-18T08:44:16.7569437Z [INFO] --- jar:3.5.0:jar (default-jar) @ lab15-review-ci ---
+2026-12-18T08:44:16.8824815Z [INFO] Building jar: /home/runner/work/F.CSA313-lab15/F.CSA313-lab15/target/lab15-review-ci-1.0.jar
+2026-12-18T08:44:16.9077549Z [INFO] 
+2026-12-18T08:44:16.9087888Z [INFO] --- jacoco:0.8.12:report (report) @ lab15-review-ci ---
+2026-12-18T08:44:16.9094826Z [INFO] Loading execution data file /home/runner/work/F.CSA313-lab15/F.CSA313-lab15/target/jacoco.exec
+2026-12-18T08:44:16.9363699Z [INFO] Analyzed bundle 'lab15-review-ci' with 1 classes
+2026-12-18T08:44:16.9615564Z [INFO] 
+2026-12-18T08:44:16.9616135Z [INFO] --- jacoco:0.8.12:check (coverage-check) @ lab15-review-ci ---
+2026-12-18T08:44:16.9642706Z [INFO] Loading execution data file /home/runner/work/F.CSA313-lab15/F.CSA313-lab15/target/jacoco.exec
+2026-12-18T08:44:16.9662802Z [INFO] Analyzed bundle 'lab15-review-ci' with 1 classes
+2026-12-18T08:44:16.9663449Z [WARNING] Rule violated for bundle lab15-review-ci: lines covered ratio is 0.70, but expected minimum is 0.80
+2026-12-18T08:44:16.9667503Z [INFO] ------------------------------------------------------------------------
+2026-12-18T08:44:16.9669510Z [INFO] BUILD FAILURE
+2026-12-18T08:44:16.9669937Z [INFO] ------------------------------------------------------------------------
+2026-12-18T08:44:16.9675530Z [INFO] Total time:  3.585 s
+2026-12-18T08:44:16.9676900Z [INFO] Finished at: 2026-12-18T08:44:16Z
+2026-12-18T08:44:16.9689713Z [INFO] ------------------------------------------------------------------------
+2026-12-18T08:44:16.9690693Z [ERROR] Failed to execute goal org.jacoco:jacoco-maven-plugin:0.8.12:check (coverage-check) on project lab15-review-ci: Coverage checks have not been met. See log for details. -> [Help 1]
+2026-12-18T08:44:16.9708354Z [ERROR] 
+2026-12-18T08:44:16.9709910Z [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+2026-12-18T08:44:16.9715337Z [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+2026-12-18T08:44:16.9715743Z [ERROR] 
+2026-12-18T08:44:16.9716466Z [ERROR] For more information about the errors and possible solutions, please read the following articles:
+2026-12-18T08:44:16.9717087Z [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
+2026-12-18T08:44:17.0043807Z ##[error]Process completed with exit code 1.
+2026-12-18T08:44:17.0166421Z Post job cleanup.
+2026-12-18T08:44:17.0804496Z Post job cleanup.
+2026-12-18T08:44:17.1435909Z [command]/usr/bin/git version
+2026-12-18T08:44:17.1464708Z git version 2.56.1
+2026-12-18T08:44:17.1487250Z Temporarily overriding HOME='/home/runner/work/_temp/b58c9aa6-6326-44f5-aa5e-65bcfba266d9' before making global git config changes
+2026-12-18T08:44:17.1487943Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-18T08:44:17.1491418Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/F.CSA313-lab15/F.CSA313-lab15
+2026-12-18T08:44:17.1522417Z Removing SSH command configuration
+2026-12-18T08:44:17.1526751Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-18T08:44:17.1558291Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-18T08:44:17.1814357Z Removing HTTP extra header
+2026-12-18T08:44:17.1818732Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-18T08:44:17.1918434Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-18T08:44:17.2165850Z Removing includeIf entries pointing to credentials config files
+2026-12-18T08:44:17.2173311Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-18T08:44:17.2197890Z includeif.gitdir:/home/runner/work/F.CSA313-lab15/F.CSA313-lab15/.git.path
+2026-12-18T08:44:17.2198609Z includeif.gitdir:/home/runner/work/F.CSA313-lab15/F.CSA313-lab15/.git/worktrees/*.path
+2026-12-18T08:44:17.2199225Z includeif.gitdir:/github/workspace/.git.path
+2026-12-18T08:44:17.2199685Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-18T08:44:17.2204522Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/F.CSA313-lab15/F.CSA313-lab15/.git.path
+2026-12-18T08:44:17.2226439Z /home/runner/work/_temp/git-credentials-31542ddb-726b-4381-8109-f9cacaad373a.config
+2026-12-18T08:44:17.2235386Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/F.CSA313-lab15/F.CSA313-lab15/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-31542ddb\-726b\-4381\-8109\-f9cacaad373a\.config
+2026-12-18T08:44:17.2275193Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/F.CSA313-lab15/F.CSA313-lab15/.git/worktrees/*.path
+2026-12-18T08:44:17.2299387Z /home/runner/work/_temp/git-credentials-31542ddb-726b-4381-8109-f9cacaad373a.config
+2026-12-18T08:44:17.2303939Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/F.CSA313-lab15/F.CSA313-lab15/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-31542ddb\-726b\-4381\-8109\-f9cacaad373a\.config
+2026-12-18T08:44:17.2333676Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-18T08:44:17.2354279Z /github/runner_temp/git-credentials-31542ddb-726b-4381-8109-f9cacaad373a.config
+2026-12-18T08:44:17.2359919Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-31542ddb\-726b\-4381\-8109\-f9cacaad373a\.config
+2026-12-18T08:44:17.2388776Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-18T08:44:17.2409331Z /github/runner_temp/git-credentials-31542ddb-726b-4381-8109-f9cacaad373a.config
+2026-12-18T08:44:17.2414684Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-31542ddb\-726b\-4381\-8109\-f9cacaad373a\.config
+2026-12-18T08:44:17.2674584Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T08:44:17.2901236Z Removing credentials config '/home/runner/work/_temp/git-credentials-31542ddb-726b-4381-8109-f9cacaad373a.config'
+2026-12-18T08:44:17.3049753Z Cleaning up orphan processes
