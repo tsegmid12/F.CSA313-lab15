@@ -63,6 +63,7 @@ mvn -B verify
 | `results/mvn-verify-start.txt` | Starter baseline: 4 тест, 0 алдаа, 0 Checkstyle зөрчил, JaCoCo босго хангагдсан |
 | `results/mvn-verify-pr1.txt` | PR #1-ийн эхний хувилбар: 10 тест, 0 алдаа |
 | `results/mvn-verify-pr1-final.txt` | Хилийн нэмэлт кейстэй хувилбар: 12 тест, 0 алдаа, 0 Checkstyle зөрчил, JaCoCo босго хангагдсан |
+| `results/clean-clone-verify.txt` | Remote feature branch-ийг шинэ түр хавтсанд clone хийж шалгасан: 12 тест ногоон |
 | GitHub Actions | PR #1-ийн өмнөх head дээр `build` check амжилттай; хамгийн сүүлийн commit-ийн үр дүнг PR Checks-ээс шалгана |
 
 Тестүүд нэмэх/хасах/сөрөг үржвэр, бүхэл хуваалт, эерэг эсвэл сөрөг оролттой тэг рүү тайрах, тэгт хуваахад exception/message шалгана.
