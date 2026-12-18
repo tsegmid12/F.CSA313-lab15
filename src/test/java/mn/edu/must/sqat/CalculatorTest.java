@@ -59,6 +59,13 @@ class CalculatorTest {
     }
 
     @Test
+    @DisplayName("multiply: int overflow exception")
+    void multiplyOverflowThrows() {
+        assertThrows(ArithmeticException.class,
+                () -> calc.multiply(Integer.MAX_VALUE, 2));
+    }
+
+    @Test
     @DisplayName("divide: бүхэл үр дүн")
     void divideBasic() {
         assertEquals(5, calc.divide(10, 2));
@@ -83,6 +90,14 @@ class CalculatorTest {
                 IllegalArgumentException.class,
                 () -> calc.divide(10, 0));
         assertEquals("0-д хуваах боломжгүй", exception.getMessage());
+    }
+
+    @Test
+    @DisplayName("divide: int overflow exception")
+    void divideOverflowThrows() {
+        ArithmeticException exception = assertThrows(ArithmeticException.class,
+                () -> calc.divide(Integer.MIN_VALUE, -1));
+        assertEquals("Хуваалтын үр дүн int хязгаараас хэтэрлээ", exception.getMessage());
     }
 
     @Test
