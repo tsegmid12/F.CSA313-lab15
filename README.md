@@ -57,16 +57,16 @@ GitHub Actions workflow-ийн бодит тохиргоо: [`.github/workflows/
 | [`results/clean-clone-verify.txt`](results/clean-clone-verify.txt) | Өмнөх PR #1 feature branch дээр хийсэн clean-clone шалгалт: 12 тест |
 | [`results/pr1/review-evidence.md`](results/pr1/review-evidence.md) | Хүний review-ийн бодит төлөв, оюутны хийх шаардлагатай алхам |
 
-GitHub-ийн шалгалтаар PR #1-д submitted review 0, inline review thread 0 байсан. [`review-ai.md`](review-ai.md)-ийн AI хариулт нь оюутны хүний review-г орлохгүй. PR #1 шууд push-ийн дараа merged болсон тул шаардлагатай 2+ хүний inline review одоогоор нотлогдоогүй; GitHub merged PR дээр review эхлүүлэхийг зөвшөөрөх эсэх нь тодорхойгүй. Бодит student review байхгүйг [`results/pr1/review-evidence.md`](results/pr1/review-evidence.md)-д тэмдэглэж, код дээр тулгуурласан хоёр саналын comment болон GitHub-д илгээх алхмыг тусад нь өгсөн.
+PR #1, #2 дээр хүний review байгаагүй. Ганцаарчилсан нөхцөлд заасан нөөц хувилбарыг дараа нь PR #4 дээр хэрэгжүүлсэн: нэг цагаас дээш завсарласны дараа өөрийн diff-ийг checklist-ээр шалгаж, хоёр inline finding бичсэн. Finding бүрт хариу бичиж засварыг commit хийж, хоёуланг resolved болгосны дараа ногоон CI-тай merge хийсэн. AI review болон finding бүрийн хүлээн зөвшөөрсөн/няцаасан шийдвэр [`review-ai.md`](review-ai.md)-д бий.
 
 ### Review findings-ийн бүртгэл
 
-Доорх нь одоогийн кодоос харагдах, review хийхэд тохирох хоёр асуудлын сэдэв юм. Эдгээр нь GitHub дээр тавьсан бодит inline comment биш; comment болон авторын хариу/засварыг хүн PR дээр хийж байж review шаардлагыг хангана.
+PR #4 дээр ганцаарчилсан нөөц хувилбарын дагуу оруулсан бодит inline findings:
 
-| № | Эх файл, мөр | Review finding / асуулт | Бодит GitHub төлөв |
+| № | Эх файл, мөр | Review finding | GitHub төлөв |
 |---|---|---|---|
-| 1 | [`Calculator.java:22`](src/main/java/mn/edu/must/sqat/Calculator.java#L22) | `int` үржвэр overflow болоход утга wrap хийж буцна. `Integer.MAX_VALUE * 2`-ын хүлээгдэх бодлогыг тодорхойлж, тестлэх шаардлагатай юу? | Илгээгээгүй; inline comment, авторын хариу/засвар байхгүй |
-| 2 | [`Calculator.java:27`](src/main/java/mn/edu/must/sqat/Calculator.java#L27) | `Integer.MIN_VALUE / -1` нь `int`-д багтахгүй тул Java `Integer.MIN_VALUE` буцаана. Энэ overflow кейсийн хүлээгдэх үр дүнг тодорхойлж, тест нэмэх үү? | Илгээгээгүй; inline comment, авторын хариу/засвар байхгүй |
+| 1 | [`Calculator.java:26`](https://github.com/tsegmid12/F.CSA313-lab15/pull/4#discussion_r4977636207) | `divide`-ийн Javadoc нь zero болон overflow үед яг ямар exception шидэхийг тодорхойлоогүй. | Автор хүлээн авч @throws баримтжуулалт нэмсэн; хариу: [GitHub](https://github.com/tsegmid12/F.CSA313-lab15/pull/4#discussion_r4977642588); thread resolved |
+| 2 | [`Calculator.java:32`](https://github.com/tsegmid12/F.CSA313-lab15/pull/4#discussion_r4977636221) | Overflow exception-ийн англи мессеж бусад монгол алдааны мессежтэй зөрсөн. | Автор хүлээн авч мессежийг монголчилж, тестэд баталгаажуулсан; хариу: [GitHub](https://github.com/tsegmid12/F.CSA313-lab15/pull/4#discussion_r4977642916); thread resolved |
 
 ## PR #2 — Checkstyle → JaCoCo → ногоон CI
 
@@ -79,6 +79,10 @@ GitHub-ийн шалгалтаар PR #1-д submitted review 0, inline review th
 | 3 — `percentOf` тестүүд нэмсэн | [`ac71c0f`](https://github.com/tsegmid12/F.CSA313-lab15/commit/ac71c0f2b3e18d53b7a4faa705c0396988c640cb) | [50259638444](https://github.com/tsegmid12/F.CSA313-lab15/actions/runs/50259638444) | 14 тест, 0 failure/error/skipped; Checkstyle ногоон; JaCoCo босго хангагдсан; build ногоон | [`results/pr2/03-final-success.txt`](results/pr2/03-final-success.txt) |
 
 Commit SHA, run холбоос, локал/remote логийн ялгааг [`results/pr2/commit-shas.md`](results/pr2/commit-shas.md)-д нэгтгэсэн. Локал үе шатны output тусдаа байна: [`01-checkstyle-local.txt`](results/pr2/01-checkstyle-local.txt), [`02-jacoco-local.txt`](results/pr2/02-jacoco-local.txt), [`03-final-success-local.txt`](results/pr2/03-final-success-local.txt). Нотолгоо ба README-г оруулсан `42245c4` commit-ийн Actions run [50260203644](https://github.com/tsegmid12/F.CSA313-lab15/actions/runs/50260203644) мөн амжилттай. Энэ нь гурван үе шатны кодын commit биш, баримт/нотолгооны commit юм. PR #2-ыг CI ногоон болсны дараа merge хийсэн; бодит хүний review/approval байгаагүй.
+
+## PR #4 — Ганцаарчилсан review ба overflow засвар
+
+[PR #4](https://github.com/tsegmid12/F.CSA313-lab15/pull/4) нь `multiply` болон `divide`-ийн `int` overflow-ийг ил тод `ArithmeticException` болгодог. Нэг цагаас дээш завсарласны дараа Files changed дээр өөрийн diff-ийг шалгаж хоёр бодит inline finding үлдээсэн. Finding бүрт автор хариулж, Javadoc болон монгол exception мессеж/тестийн засварыг тус тусдаа commit-оор оруулсан. Хоёр review thread resolved, `build` green болсон; Required approvals 0 тохиргоотой solo нөөц хувилбараар PR merged. AI review-ийн бүх олдвор, шийдвэр [review-ai.md](review-ai.md)-д хадгалагдсан.
 
 ### Улаан CI-ийн бодит логийн мөрүүд
 
@@ -126,9 +130,9 @@ results/
 | Public repository, Teams Assignment-д хугацаанд нь Turn in | NOT VERIFIED | Repository: https://github.com/tsegmid12/F.CSA313-lab15; Teams Turn in-ийг зөвхөн оюутан баталгаажуулна |
 | `main` хамгаалалт + `results/direct-push-rejected.txt` | PASS | PR шаарддаг, `build` required; бодит rejected push нотолгоо файлд байна |
 | PR #1: What/Why/How, multiply/divide, `assertThrows`, ногоон CI, merged | PASS | PR body-д What/Why/How; 12 тест, `assertThrows`, ногоон CI; GitHub merged гэж бүртгэсэн. Merge нь protection-ийг түр салгасан шууд push-ийн дараа болсон |
-| Review: 2+ бодит inline finding, авторын reply/fix, шаардлагатай approval | FAIL | PR #1-д submitted review 0, inline thread 0; PR #2 мөн хүний review-гүй. Findings хүснэгт бодит GitHub review evidence биш |
+| Review: 2+ бодит inline finding, авторын reply/fix, шаардлагатай approval | PASS (solo fallback) | PR #4 дээр 2 inline finding, авторын хариу/засвар, resolved threads, ногоон CI-тай merge; AI шийдвэрүүд `review-ai.md`-д |
 | PR #2: 3+ commit, Checkstyle улаан → JaCoCo улаан → ногоон, merge | PASS | Гурван үе шатны commit, бодит лог, ногоон CI, merged PR #2 байна; хүний review тусдаа шаардлага хэвээр |
-| README: findings хүснэгт, хоёр улаан CI логийн мөр, 6–8 өгүүлбэрийн дүгнэлт | PARTIAL | Хүснэгт, бодит логийн мөр нэмсэн; findings нь бодит inline review биш. Дүгнэлт 8 өгүүлбэр |
+| README: findings хүснэгт, хоёр улаан CI логийн мөр, 6–8 өгүүлбэрийн дүгнэлт | PASS | Бодит review findings, хоёр red CI логийн мөр, 8 өгүүлбэрийн дүгнэлттэй |
 | Эцсийн локал Maven verify | PASS | 14 тест, Checkstyle 0, JaCoCo босго хангагдсан; `results/final-verification.txt` |
 | PR #2 Stage 3 clean clone | PASS | Remote `feature/percent`, cloned HEAD `42245c4`; `results/pr2/clean-clone-verify.txt` |
 
@@ -140,4 +144,4 @@ results/
 
 ## Дүгнэлт
 
-Энэ ажлаар Checkstyle, JUnit болон JaCoCo нь өөр өөр асуудлыг тус тусад нь илрүүлдэгийг CI-ийн бодит гурван үе шатаар харууллаа. Эхний PR #2 commit Checkstyle-ийн зургаан зөрчлөөс болж унасан. Style зассаны дараа 12 тест ногоон байсан ч JaCoCo-ийн 0.70 хамралт 0.80 босго хүрээгүй тул build дахин унасан. `percentOf`-ийн тестүүд нэмсний дараах CI-д 14 тест амжилттай болж, Checkstyle болон JaCoCo хоёулаа ногоон болсон. Локал болон clean-clone `mvn -B clean verify` шалгалтууд 14 тест, 0 алдаа, 0 skipped үр дүнтэй дууссан. Гэсэн хэдий ч хэрэглэгчийн хүсэлтээр хамгаалалтыг түр салган `main` руу шууд push хийсэн нь даалгаврын workflow-г зөрчсөн бөгөөд түүхийг өөрчлөхгүйгээр арилгах боломжгүй. PR #1-ийн хүний review болон PR #2-ын review дутуу; Teams-д Turn in хийхийг зөвхөн оюутан баталгаажуулна. Иймээс одоогийн баримтаар repository-г бүрэн PASS гэж зарлахгүй, нийт үнэлгээ **FAIL** байна.
+Энэ ажлаар Checkstyle, JUnit болон JaCoCo нь өөр өөр асуудлыг илрүүлдгийг CI-ийн бодит гурван үе шатаар харууллаа. PR #2-ын эхний commit Checkstyle-ийн зургаан зөрчлөөс болж унасан. Style зассаны дараа JaCoCo-ийн 0.70 хамралт 0.80 босго хүрээгүй тул build дахин унасан. `percentOf`-ийн тестүүд нэмсний дараа 14 тест, Checkstyle болон JaCoCo ногоон болсон. Локал болон clean-clone verify шалгалтууд мөн амжилттай дууссан. Хамгаалалтыг түр салгаж `main` руу шууд push хийсэн түүхийг өөрчлөх боломжгүй. Ганцаарчилсан нөөц review-г PR #4 дээр хийж, хоёр finding-д хариулж засварлаад green CI-тай merge хийсэн; AI шийдвэрүүд `review-ai.md`-д бий. Teams-д хугацаандаа Turn in хийсэн эсэх нотлогдоогүй тул нийт үнэлгээ **FAIL** хэвээр байна.
