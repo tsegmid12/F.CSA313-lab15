@@ -61,4 +61,4 @@ The coding assistant added the two optional boundary tests to the working tree a
 
 ## Review disposition
 
-The two accepted findings will be posted as inline comments after the required one-hour pause. I will reply to each, apply the accepted changes, and rerun the PR build before merge. The rejected suggestion and reason are recorded for traceability.
+Two self-review inline comments were posted on the corresponding changed lines; the author replied to both. The accepted fixes are committed and merged after the PR build passed. The rejected suggestion and its rationale are recorded for traceability.
