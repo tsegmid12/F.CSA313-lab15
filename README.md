@@ -55,7 +55,7 @@ GitHub Actions workflow-ийн бодит тохиргоо: [`.github/workflows/
 | [`results/mvn-verify-pr1.txt`](results/mvn-verify-pr1.txt) | PR #1 үеийн локал build: 10 тест |
 | [`results/mvn-verify-pr1-final.txt`](results/mvn-verify-pr1-final.txt) | PR #1 final локал build: 12 тест, Checkstyle 0 зөрчил, JaCoCo босго хангагдсан |
 | [`results/clean-clone-verify.txt`](results/clean-clone-verify.txt) | Өмнөх PR #1 feature branch дээр хийсэн clean-clone шалгалт: 12 тест |
-| [`results/pr1/review-evidence.md`](results/pr1/review-evidence.md) | Хүний review-ийн бодит төлөв, оюутны хийх шаардлагатай алхам |
+| [`results/pr1/review-evidence.md`](results/pr1/review-evidence.md) | PR #1-ийн хүний review-ийн бодит төлөв |
 
 PR #1, #2 дээр хүний review байгаагүй. Ганцаарчилсан нөхцөлд заасан нөөц хувилбарыг дараа нь PR #4 дээр хэрэгжүүлсэн: нэг цагаас дээш завсарласны дараа өөрийн diff-ийг checklist-ээр шалгаж, хоёр inline finding бичсэн. Finding бүрт хариу бичиж засварыг commit хийж, хоёуланг resolved болгосны дараа ногоон CI-тай merge хийсэн. AI review болон finding бүрийн хүлээн зөвшөөрсөн/няцаасан шийдвэр [`review-ai.md`](review-ai.md)-д бий.
 
@@ -123,25 +123,12 @@ results/
 
 `results/pr2/*-failure.txt` болон `03-final-success.txt` нь GitHub Actions job log-оос хадгалсан бодит remote output; `*-local.txt` нь локал Maven ажиллагааны output. `results/final-verification.txt` нь эцсийн локал `mvn -B clean verify` гаралт.
 
-## Шаардлагын үнэлгээ
-
-| Шаардлага | Төлөв | Нотолгоо / үлдсэн ажил |
-|---|---|---|
-| Public repository, Teams Assignment-д хугацаанд нь Turn in | NOT VERIFIED | Repository: https://github.com/tsegmid12/F.CSA313-lab15; Teams Turn in-ийг зөвхөн оюутан баталгаажуулна |
-| `main` хамгаалалт + `results/direct-push-rejected.txt` | PASS | PR шаарддаг, `build` required; бодит rejected push нотолгоо файлд байна |
-| PR #1: What/Why/How, multiply/divide, `assertThrows`, ногоон CI, merged | PASS | PR body-д What/Why/How; 12 тест, `assertThrows`, ногоон CI; GitHub merged гэж бүртгэсэн. Merge нь protection-ийг түр салгасан шууд push-ийн дараа болсон |
-| Review: 2+ бодит inline finding, авторын reply/fix, шаардлагатай approval | PASS (solo fallback) | PR #4 дээр 2 inline finding, авторын хариу/засвар, resolved threads, ногоон CI-тай merge; AI шийдвэрүүд `review-ai.md`-д |
-| PR #2: 3+ commit, Checkstyle улаан → JaCoCo улаан → ногоон, merge | PASS | Гурван үе шатны commit, бодит лог, ногоон CI, merged PR #2 байна; хүний review тусдаа шаардлага хэвээр |
-| README: findings хүснэгт, хоёр улаан CI логийн мөр, 6–8 өгүүлбэрийн дүгнэлт | PASS | Бодит review findings, хоёр red CI логийн мөр, 8 өгүүлбэрийн дүгнэлттэй |
-| Эцсийн локал Maven verify | PASS | 14 тест, Checkstyle 0, JaCoCo босго хангагдсан; `results/final-verification.txt` |
-| PR #2 Stage 3 clean clone | PASS | Remote `feature/percent`, cloned HEAD `42245c4`; `results/pr2/clean-clone-verify.txt` |
-
-## Оюутны хийх үлдсэн алхмууд
-
-1. PR #1 болон PR #2 аль хэдийн merged болсон тул 2+ хүний inline finding, авторын хариу/засварын шаардлагыг багшаас хэрхэн нөхөхийг тодруулах.
-2. Teams Assignment-д хугацаандаа Turn in хийсэн эсэхээ баталгаажуулах; хугацаа хаагдсан бол нөхөн Turn in боломжгүй.
-
-
 ## Дүгнэлт
 
-Энэ ажлаар Checkstyle, JUnit болон JaCoCo нь өөр өөр асуудлыг илрүүлдгийг CI-ийн бодит гурван үе шатаар харууллаа. PR #2-ын эхний commit Checkstyle-ийн зургаан зөрчлөөс болж унасан. Style зассаны дараа JaCoCo-ийн 0.70 хамралт 0.80 босго хүрээгүй тул build дахин унасан. `percentOf`-ийн тестүүд нэмсний дараа 14 тест, Checkstyle болон JaCoCo ногоон болсон. Локал болон clean-clone verify шалгалтууд мөн амжилттай дууссан. Хамгаалалтыг түр салгаж `main` руу шууд push хийсэн түүхийг өөрчлөх боломжгүй. Ганцаарчилсан нөөц review-г PR #4 дээр хийж, хоёр finding-д хариулж засварлаад green CI-тай merge хийсэн; AI шийдвэрүүд `review-ai.md`-д бий. Teams-д хугацаандаа Turn in хийсэн эсэх нотлогдоогүй тул нийт үнэлгээ **FAIL** хэвээр байна.
+Эхний шууд push оролдлогыг `main`-ийн хамгаалалт няцаасан ч дараа нь хамгаалалтыг түр унтрааж PR #1-ийн өөрчлөлтийг `main` руу шууд push хийсэн нь лабораторийн гол урсгалын зөрчил болсон.
+PR #1 merged гэж тэмдэглэгдсэн боловч хамгаалалтыг түр унтраасан энэ үйлдэл PR-ээр дамжуулах шаардлагыг хангаагүй.
+PR #1 дээр бодит хүний review хийгдээгүй, харин AI тэмдэглэл нь хүний review-ийн нотолгоо биш.
+Ганцаарчилсан review-ийн нөөц хувилбарыг PR #4 дээр хэрэгжүүлж, хоёр inline finding гаргаж, тус бүрт нь хариу болон засвар оруулсан.
+PR #4-ийн review thread-үүд resolved болж, засварын дараах CI амжилттай болсон.
+PR #2-ын эхний кодын commit CI-д Checkstyle-ийн зургаан зөрчлөөр баригдаж, style зассаны дараах run JaCoCo-ийн 0.70 хамралт 0.80 босго хүрээгүйгээр баригдсан.
+`percentOf`-ийн тест нэмсний дараа 14 тест бүгд амжилттай болж, Checkstyle болон JaCoCo шалгалтууд ногоон болсон.
